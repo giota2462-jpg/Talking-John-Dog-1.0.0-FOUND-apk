@@ -22,12 +22,13 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'build-tools;35.0.0'
 
-      - name: Install Build Tools
-        run: |
-          sdkmanager --install "build-tools;35.0.0"
+      - name: Accept Android Licenses
+        run: yes | sdkmanager --licenses
 
-      - name: Unzip ZIP
+      - name: Unzip Project
         run: |
           unzip -o TalkingDog-Android5-project.zip -d extracted
 
@@ -36,7 +37,7 @@ jobs:
           mkdir -p output
           cp extracted/TalkingDog-Android5/app/TalkingDog-unsigned.apk output/TalkingDog-unsigned.apk
 
-      - name: Generate signing key
+      - name: Generate Signing Key
         run: |
           keytool -genkeypair \
             -keystore talkingdog.keystore \
