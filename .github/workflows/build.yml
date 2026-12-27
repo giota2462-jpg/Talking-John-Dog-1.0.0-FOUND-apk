@@ -20,9 +20,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android Build Tools
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Build Tools
         run: |
-          sdkmanager "build-tools;35.0.0"
+          sdkmanager --install "build-tools;35.0.0"
 
       - name: Unzip ZIP
         run: |
